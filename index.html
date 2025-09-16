@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Загрузить фото — Image Host</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <body>
+  <div class="bg-carousel" id="bgCarousel">
+    <img src="assets/backgrounds/mountains.jpg" class="active">
+    <img src="assets/backgrounds/fjords.jpg">
+    <img src="assets/backgrounds/bears.jpg">
+    <img src="assets/backgrounds/vulture.jpg">
+  </div>
+  <main class="container">
+    <h1 class="title">Загрузить фото и получить ссылку</h1>
+
+    <section class="uploader">
+      <div id="dropzone" class="dropzone">
+        <p class="dz-text">Перетащите файлы сюда или нажмите <button id="browseBtn" class="pseudo">Выбрать</button></p>
+        <input id="fileInput" type="file" accept="image/*" multiple>
+      </div>
+
+      <div class="actions">
+        <button id="uploadBtn" class="btn primary" disabled>Загрузить</button>
+        <div class="hint">Поддерживается: JPG, PNG, GIF. Максимум ~10 файлов одновременно.</div>
+      </div>
+    </section>
+
+    <section id="demo" class="results">
+      <h2>Примеры</h2>
+      <div id="demo-cards" class="cards"></div>
+    </section>
+
+    <section id="queue" class="queue hidden">
+      <h2>Очередь загрузки</h2>
+      <ul id="fileList" class="file-list"></ul>
+    </section>
+
+    <section id="results" class="results hidden">
+      <h2>Результаты</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <footer class="footer">
+      <small>Локальная демонстрация — замените путь на свой backend/Nginx.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

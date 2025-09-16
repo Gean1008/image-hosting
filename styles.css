@@ -1,0 +1,180 @@
+/* Карусель-фон */
+.bg-carousel {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bg-carousel img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 2s ease-in-out;
+}
+
+.bg-carousel img.active {
+  opacity: 0.8; /* делаем слегка затемнённым */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(255,255,255,0.6); /* «вуаль», чтобы текст был читаемым */
+  z-index: -1;
+}
+
+
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --accent:#1f6feb;
+  --muted:#6b7280;
+  --danger:#ef4444;
+  --radius:12px;
+  --shadow: 0 6px 20px rgba(15,23,42,0.06);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#ffffff);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{
+  max-width:980px;
+  margin:32px auto;
+  padding:24px;
+}
+
+.title{
+  margin:0 0 18px 0;
+  font-size:22px;
+  font-weight:600;
+}
+
+.uploader{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+
+.dropzone{
+  border:2px dashed #e6e9ef;
+  border-radius:10px;
+  padding:28px;
+  text-align:center;
+  cursor:pointer;
+  transition:background .15s, border-color .15s;
+  position:relative;
+}
+
+.dropzone.dragover{
+  background: #f0f6ff;
+  border-color: var(--accent);
+}
+
+.dropzone input[type=file]{
+  position:absolute;
+  left:0;top:0;right:0;bottom:0;
+  opacity:0;
+  width:100%;
+  height:100%;
+  cursor:pointer;
+}
+
+.dz-text{ margin:0; font-size:15px; color:var(--muted) }
+
+.pseudo{
+  background:none;
+  border:none;
+  color:var(--accent);
+  cursor:pointer;
+  font-weight:600;
+  padding:0 6px;
+  font-size:15px;
+}
+
+.actions{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:14px;
+}
+
+.btn{
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid transparent;
+  cursor:pointer;
+  background:#fff;
+}
+
+.btn.primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow: 0 6px 18px rgba(31,111,235,0.12);
+  border-color: transparent;
+}
+
+.btn[disabled]{
+  opacity:0.6;
+  cursor:not-allowed;
+}
+
+.hint{ color:var(--muted); font-size:13px }
+
+.queue, .results{ margin-top:18px }
+
+.file-list{ list-style:none; padding:0; margin:8px 0 0 0; display:flex; flex-direction:column; gap:10px }
+.file-item{
+  display:flex; gap:12px; align-items:center;
+  background:#fafbff; padding:10px; border-radius:8px;
+  border:1px solid #eef2ff;
+}
+
+.file-thumb{ width:56px; height:56px; border-radius:6px; object-fit:cover; background:#fff; border:1px solid #eef2ff }
+
+.file-meta{ flex:1 }
+.file-name{ font-size:14px; margin:0; font-weight:600 }
+.file-size{ font-size:12px; color:var(--muted) }
+
+.file-actions button{ margin-left:8px; font-size:13px }
+
+.cards{ display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:14px }
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:12px;
+  border:1px solid #eef2ff;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+}
+
+.preview-img{ width:100%; height:160px; object-fit:cover; border-radius:8px; background:#f3f4f6; }
+
+.card .link-row{ display:flex; gap:8px; align-items:center; margin-top:8px }
+.link-input{
+  flex:1; padding:8px; border-radius:8px; border:1px solid #e6e9ef; font-size:13px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.icon-btn{
+  padding:8px 10px; border-radius:8px; border:1px solid #e6e9ef; background:#fff; cursor:pointer;
+}
+
+.codes{ margin-top:10px; font-size:13px; color:var(--muted) }
+.code-block{ background:#f8fafc; padding:8px; border-radius:8px; margin-top:6px; font-family:monospace; font-size:12px; overflow:auto; white-space:pre-wrap }
+
+.footer{ margin-top:22px; color:var(--muted); font-size:13px; text-align:center }
+.hidden{ display:none }
